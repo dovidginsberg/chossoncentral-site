@@ -1,0 +1,39 @@
+name: Verify public site
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Check business identity and SMS links on all public pages
+        run: |
+          set -eu
+          for page in dist/index.html dist/privacy/index.html dist/terms/index.html; do
+            grep -Fq 'By The Book Judaica LLC' "$page"
+            grep -Fq 'href="/privacy"' "$page"
+            grep -Fq 'href="/terms"' "$page"
+            grep -Fq 'https://book.chossoncentral.com/book#sms-options' "$page"
+            grep -Fq 'SMS line (516) 878-0010' "$page"
+            grep -Fq 'Reply STOP' "$page"
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: public-site
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error

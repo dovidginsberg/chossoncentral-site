@@ -34,3 +34,13 @@ repo, or the deploy fails. Node is pinned in `.node-version` (Astro needs 22.23.
 
 The "Book an appointment" buttons go to the app's public booking page
 (`https://book.chossoncentral.com/book`).
+
+## Verifying a release
+
+The GitHub **Verify public site** check builds the static pages, checks the business
+identity and links, and saves the output as the `public-site` artifact. It has no
+deployment credentials. Cloudflare Workers Builds is a separate connection.
+After merging, check for a Cloudflare deployment against the merge commit and
+open the homepage, privacy and terms links on both the apex and www hosts.
+If the live pages are stale, verify the Worker actually serving those hosts,
+its repository connection and production branch before using the manual fallback.
