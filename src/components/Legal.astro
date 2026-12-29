@@ -8,6 +8,12 @@ import { site } from "../site";
 <div class="wrap legal">
   <p>{site.name} is a service of {site.legalName}.</p>
   <p>
+    Main line <a href={site.phoneHref}>{site.phoneDisplay}</a> · SMS line {site.smsDisplay} ·
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+  <p>
+    The <a href={`${site.bookingUrl}#sms-options`}>booking form</a> has a separate checkbox for
+    texts about your appointment and related orders. Agreeing to WhatsApp updates does not enroll you in SMS.
     SMS is optional. You can request an appointment or make a purchase without agreeing to SMS.
     Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.
   </p>

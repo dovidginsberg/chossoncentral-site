@@ -3,6 +3,7 @@ export const site = {
   name: "Chosson Central",
   legalName: "By The Book Judaica LLC",
   bookingUrl: "https://book.chossoncentral.com/book",
+  smsDisplay: "(516) 878-0010",
   phoneDisplay: "(516) 916-2665",
   phoneHref: "tel:+15169162665",
   whatsappHref: "https://wa.me/15169162665",
